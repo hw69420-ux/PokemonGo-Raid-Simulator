@@ -688,7 +688,7 @@ const DAMAGE_WINDOW = {
   ASTONISH:0.6, AURA_SPHERE:1.2, AURORA_BEAM:3.3, AVALANCHE:1.5, BEAK_BLAST:1.5, BEHEMOTH_BASH:0.9, BEHEMOTH_BLADE:2.5, BITE:0.3,
   BLAST_BURN:2.95, BLAZE_KICK:0.25, BLEAKWIND_STORM:2.0, BLIZZARD:1.4, BODY_SLAM:1.3, BONE_CLUB:0.9, BOOMBURST:1.2, BRAVE_BIRD:1.0,
   BREAKING_SWIPE:0.47, BRICK_BREAK:0.7, BRINE:1.7, BRUTAL_SWING:1.3, BUBBLE:0.55, BUBBLE_BEAM:1.55, BUG_BITE:0.25, // Bubble Beam corrected 1.6->1.55 — confirmed directly via the real GAME_MASTER.json (damageWindowStartMs field, user-provided) BUG_BUZZ:1.8,
-  BULLDOZE:2.6, BULLET_PUNCH:0.4, BULLET_SEED:0.75, CHARGE_BEAM:0.75, CHARM:0.9, CHILLING_WATER:2.05, CLANGING_SCALES:1.9, CLOSE_COMBAT:1.2,
+  BULLDOZE:2.6, BULLET_PUNCH:0.4, BULLET_SEED:0.75, CHARGE_BEAM:0.75, CHARM:0.9, CHILLING_WATER:2.05, CHILLING_WATER_PLUS:2.05, CLANGING_SCALES:1.9, CLOSE_COMBAT:1.2,
   CONFUSION:0.5, COUNTER:0.8, CRABHAMMER:1.6, CROSS_CHOP:0.8, CROSS_POISON:0.9, CRUNCH:1.1, CRUSH_CLAW:1.3, CRUSH_GRIP:0.7,
   CUT:0.3, DARKEST_LARIAT:1.2, DARK_PULSE:1.4, DAZZLING_GLEAM:2.1, DIG:2.6, DISARMING_VOICE:3.3, DISCHARGE:1.7, DOOM_DESIRE:1.2,
   DOUBLE_IRON_BASH:1.3, DOUBLE_KICK:0.3, DRACO_METEOR:2.9, DRAGON_ASCENT:3.3, DRAGON_BREATH:0.3, DRAGON_CLAW:0.9, DRAGON_ENERGY:1.9, DRAGON_PULSE:2.0,
@@ -756,7 +756,7 @@ const CHARGE_DURATION_OVERRIDES = {
   AQUA_STEP:3.5, AQUA_TAIL:2.0, AURA_SPHERE:2.0, AURORA_BEAM:3.5, AVALANCHE:2.5, BEHEMOTH_BASH:1.5,
   BEHEMOTH_BLADE:3.5, BLAST_BURN:3.5, BLAZE_KICK:1.0, BLEAKWIND_STORM:2.5, BLIZZARD:3.0, BODY_SLAM:2.0,
   BOOMBURST:2.5, BRAVE_BIRD:2.0, BREAKING_SWIPE:1.0, BRICK_BREAK:1.5, BRINE:2.5, BRUTAL_SWING:2.0,
-  BUBBLE_BEAM:2.0, BUG_BUZZ:3.5, BULLDOZE:3.5, CHILLING_WATER:3.5, CLANGING_SCALES:3.5, CLOSE_COMBAT:2.5,
+  BUBBLE_BEAM:2.0, BUG_BUZZ:3.5, BULLDOZE:3.5, CHILLING_WATER:3.5, CHILLING_WATER_PLUS:3.5, CLANGING_SCALES:3.5, CLOSE_COMBAT:2.5,
   CRABHAMMER:2.0, CROSS_CHOP:1.5, CRUNCH:3.0, CRUSH_GRIP:2.0, DARKEST_LARIAT:2.0, DARK_PULSE:3.0,
   DAZZLING_GLEAM:3.5, DIG:4.5, DISARMING_VOICE:4.0, DISCHARGE:2.5, DIVE:3.3, DOOM_DESIRE:1.5,
   DOUBLE_IRON_BASH:2.0, DRACO_METEOR:3.5, DRAGON_ASCENT:3.5, DRAGON_CLAW:1.5, DRAGON_ENERGY:3.5, DRAGON_PULSE:3.5,
@@ -1688,6 +1688,7 @@ function buildFallbackData(){
     RAZOR_SHELL:{type:'water',power:55,energy:33},
     AQUA_STEP:{type:'water',power:55,energy:33},
     CHILLING_WATER:{type:'water',power:65,energy:33},
+    CHILLING_WATER_PLUS:{type:'water',power:160,energy:100,name:'Chilling Water+'},
     DIVE:{type:'water',power:70,energy:33},
     PSYCHIC_FANGS:{type:'psychic',power:25,energy:33},
     RAGE_FIST:{type:'ghost',power:100,energy:50},
@@ -2123,7 +2124,7 @@ function buildFallbackData(){
     mk('scrafty_mega','Mega Scrafty',['dark','fighting'],{atk:238,def:266,hp:163},['COUNTER','SNARL'],['THUNDER_PUNCH','FOUL_PLAY','ACID_SPRAY','POWER_UP_PUNCH','UPPER_HAND']), // moveset corrected to match base Scrafty's confirmed real kit
     mk('sharpedo_mega','Mega Sharpedo',['water','dark'],{atk:289,def:144,hp:172},['BITE','WATERFALL'],['CRUNCH','HYDRO_PUMP','POISON_FANG']), // confirmed directly via PvPoke's raw gamemaster.json (uploaded file)
     mk('skarmory_mega','Mega Skarmory',['steel','flying'],{atk:273,def:228,hp:163},['AIR_SLASH','STEEL_WING'],['FLASH_CANNON','BRAVE_BIRD','SKY_ATTACK','DRILL_PECK_PLUS']), // added Drill Peck+ (charge), by request — re-added after being found missing from the live file despite being confirmed correct
-    mk('slowbro_mega','Mega Slowbro',['water','psychic'],{atk:224,def:259,hp:216},['CONFUSION','WATER_GUN'],['ICE_BEAM','PSYCHIC','WATER_PULSE','SURF','SCALD','DRAIN_PUNCH'],[],['SURF']), // confirmed directly via PvPoke's raw gamemaster.json (uploaded file) — legacy
+    mk('slowbro_mega','Mega Slowbro',['water','psychic'],{atk:224,def:259,hp:216},['CONFUSION','WATER_GUN'],['ICE_BEAM','PSYCHIC','WATER_PULSE','SURF','SCALD','DRAIN_PUNCH','CHILLING_WATER_PLUS'],[],['SURF']), // confirmed directly via PvPoke's raw gamemaster.json (uploaded file) — legacy
     mk('solgaleo','Solgaleo',['psychic','steel'],{atk:255,def:191,hp:264},['ZEN_HEADBUTT','FIRE_SPIN'],['IRON_HEAD','FLAMETHROWER','SOLAR_BEAM','PSYCHIC_FANGS']), // corrected — Psycho Cut and Focus Blast were fabricated/not real; Sunsteel Strike confirmed exclusive to Dusk Mane Necrozma only, not Solgaleo itself
     mk('stakataka','Stakataka',['rock','steel'],{atk:213,def:298,hp:156},['TAKE_DOWN','ROCK_THROW'],['STONE_EDGE','FLASH_CANNON','BULLDOZE']),
     mk('staraptor','Staraptor',['normal','flying'],{atk:234,def:140,hp:198},['WING_ATTACK','QUICK_ATTACK','GUST','SAND_ATTACK'],['HEAT_WAVE','CLOSE_COMBAT','BRAVE_BIRD','FLY'],['GUST']), // legacy — confirmed via cross-referencing PvPoke's raw gamemaster.json against direct verification
