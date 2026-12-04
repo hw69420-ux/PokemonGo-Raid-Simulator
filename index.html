@@ -700,7 +700,7 @@ const DAMAGE_WINDOW = {
   FUTURESIGHT:1.2, GEOMANCY:1.0, GIGATON_HAMMER:2.0, GIGA_DRAIN:1.3, GIGA_IMPACT:0.8, GLACIATE:1.5, GLAIVE_RUSH:1.7, GRASS_KNOT:1.6,
   GUNK_SHOT:1.6, GUST:0.9, GYRO_BALL:3.2, HEART_STAMP:1.2, HEAT_WAVE:1.7, HEAVY_SLAM:1.4, HEX:0.8, HIDDEN_POWER:1.1,
   HIGH_HORSEPOWER:0.9, HIGH_JUMP_KICK:0.45, HORN_ATTACK:0.95, HORN_DRILL:0.6, HURRICANE:1.0, HYDRO_CANNON:0.6, HYDRO_PUMP:1.1, HYDRO_PUMP_BLASTOISE:2.2,
-  HYPER_BEAM:3.5, HYPER_FANG:1.5, ICE_BEAM:1.5, ICE_BURN:1.8, ICE_FANG:0.4, ICE_PUNCH:1.4, ICE_SHARD:0.4, ICICLE_SPEAR:1.0,
+  HYPER_BEAM:3.5, HYPER_FANG:1.5, ICE_BEAM:1.5,ICE_BEAM_PLUS:1.5, ICE_BURN:1.8, ICE_FANG:0.4, ICE_PUNCH:1.4, ICE_SHARD:0.4, ICICLE_SPEAR:1.0,
   ICY_WIND:2.2, INCINERATE:0.7, INFESTATION:0.75, IRON_HEAD:1.4, IRON_TAIL:0.75, KARATE_CHOP:0.8, LAST_RESORT:2.8, LEAFAGE:0.2,
   LEAF_BLADE:1.35, LEAF_STORM:1.1, LEAF_TORNADO:1.9, LEECH_LIFE:1.15, LICK:0.2, LIQUIDATION:2.0, LOCK_ON:0.37, LOW_KICK:0.2,
   LOW_SWEEP:1.4, LUNGE:2.5, LUSTER_PURGE:0.5, MAGICAL_LEAF:0.85, MAGMA_STORM:1.3, MAGNET_BOMB:2.4, MEGAHORN:1.5, MEGA_DRAIN:0.85,
@@ -768,7 +768,7 @@ const CHARGE_DURATION_OVERRIDES = {
   GIGA_DRAIN:4.0, GIGA_IMPACT:4.5, GLACIATE:2.5, GLAIVE_RUSH:2.0, GRASS_KNOT:2.5, GUNK_SHOT:3.0,
   GYRO_BALL:3.5, HEART_STAMP:2.0, HEAT_WAVE:3.0, HEAVY_SLAM:2.0, HIGH_HORSEPOWER:1.5, HIGH_JUMP_KICK:1.5,
   HORN_ATTACK:2.0, HORN_DRILL:2.0, HURRICANE:2.5, HYDRO_CANNON:2.0, HYDRO_PUMP:3.5, HYPER_BEAM:4.0,
-  ICE_BEAM:3.5, ICE_BURN:2.0, ICE_PUNCH:2.0, ICICLE_SPEAR:2.0, ICY_WIND:3.5, IRON_HEAD:2.0,
+  ICE_BEAM:3.5,ICE_BEAM_PLUS:3.5, ICE_BURN:2.0, ICE_PUNCH:2.0, ICICLE_SPEAR:2.0, ICY_WIND:3.5, IRON_HEAD:2.0,
   LEAF_BLADE:2.5, LEAF_STORM:2.5, LEAF_TORNADO:3.0, LIQUIDATION:3.0, LOW_SWEEP:2.0, LUNGE:3.0, LAST_RESORT:3.0, SPARKLING_ARIA:3.0, MIRROR_COAT:2.5, // all confirmed directly via the real GAME_MASTER.json (user-provided)
   LUSTER_PURGE:1.5, MAGMA_STORM:2.5, MAGNET_BOMB:3.0, MEGAHORN:2.0, MEGA_DRAIN:2.5, METEOR_BEAM:2.0,
   METEOR_MASH:2.5, MIND_BLOWN:4.0, MIRROR_SHOT:2.5, MIST_BALL:2.0, MOONBLAST:4.0,MOONBLAST_PLUS:4.0, MOONGEIST_BEAM:3.0,
@@ -1757,6 +1757,7 @@ function buildFallbackData(){
     DISCHARGE:{type:'electric',power:65,energy:33},
     BRAVE_BIRD_PLUS:{type:'flying',power:150,energy:100,name:'Brave Bird+'},
     KOWTOW_CLEAVE:{type:'dark',power:85,energy:50,name:'Kowtow Cleave'},
+    ICE_BEAM_PLUS:{type:'ice',power:170,energy:100,name:'Ice Beam+'},
     // NOTE: the following four are less rigorously confirmed than most of this session's values —
     // no clean current citation found despite searching; from well-established general knowledge.
     POWER_WHIP:{type:'grass',power:90,energy:50},
@@ -2014,7 +2015,7 @@ function buildFallbackData(){
     mk('giratina_altered','Giratina (Altered)',['ghost','dragon'],{atk:187,def:225,hp:284},['DRAGON_BREATH','SHADOW_CLAW'],['ANCIENT_POWER','DRAGON_CLAW','SHADOW_SNEAK','SHADOW_FORCE'],[],['SHADOW_FORCE']), // re-added, by request — Giratina (Origin) is generally the stronger pick, but this Altered form now shows separately too — legacy
     mk('giratina_origin','Giratina (Origin)',['ghost','dragon'],{atk:225,def:187,hp:284},['SHADOW_CLAW','DRAGON_TAIL'],['SHADOW_BALL','OMINOUS_WIND','DRAGON_PULSE','SHADOW_FORCE'],[],['SHADOW_FORCE']), // corrected — Outrage and Draco Meteor were fabricated/not real moves for this Pokémon — legacy — signature move added during Halloween 2022 event
     mk('glaceon','Glaceon',['ice'],{atk:238,def:205,hp:136},['FROST_BREATH','ICE_SHARD'],['AVALANCHE','ICE_BEAM','ICY_WIND','LAST_RESORT','WATER_PULSE']), // expanded to full GAME_MASTER moveset, by request (user-provided)
-    mk('glalie_mega','Mega Glalie',['ice'],{atk:252,def:168,hp:190},['FROST_BREATH','ICE_SHARD','ROLLOUT','POWDER_SNOW'],['AVALANCHE','GYRO_BALL','SHADOW_BALL']), // confirmed directly via PvPoke's raw gamemaster.json (uploaded file)
+    mk('glalie_mega','Mega Glalie',['ice'],{atk:252,def:168,hp:190},['FROST_BREATH','ICE_SHARD','ROLLOUT','POWDER_SNOW'],['AVALANCHE','GYRO_BALL','SHADOW_BALL','ICE_BEAM_PLUS']), // confirmed directly via PvPoke's raw gamemaster.json (uploaded file)
     mk('glimmora','Glimmora',['rock','poison'],{atk:246,def:177,hp:195},['ROCK_THROW','SMACK_DOWN'],['POWER_GEM','DAZZLING_GLEAM','SLUDGE_WAVE','METEOR_BEAM']),
     mk('glimmora_mega','Mega Glimmora',['rock','poison'],{atk:300,def:214,hp:195},['ROCK_THROW','SMACK_DOWN'],['POWER_GEM','DAZZLING_GLEAM','SLUDGE_WAVE','METEOR_BEAM']),
     mk('golisopod','Golisopod',['bug','water'],{atk:156,def:213,hp:181},['FURY_CUTTER','SHADOW_CLAW','METAL_CLAW','WATERFALL'],['AERIAL_ACE','AQUA_JET','X_SCISSOR','RAZOR_SHELL','LIQUIDATION']),
